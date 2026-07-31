@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__navigate",
+      "WebFetch(domain:gearvn.com)",
+      "Bash(grep -E \"\\\\.php$|^d\")",
+      "Bash(awk '{print \"datadir owner:\", $3}')",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql.server start *)"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+@theme {
+  /* Dell brand palette */
+  --color-dell: #0076ce;        /* Dell Blue chính */
+  --color-dell-dark: #005a9e;   /* hover / nhấn */
+  --color-dell-deep: #00447c;   /* top bar / footer đậm */
+  --color-dell-light: #e8f4fd;  /* nền nhạt, hover item */
+  --color-accent: #ffc843;      /* vàng CTA nổi trên nền xanh */
+  --color-sale: #e4002b;        /* đỏ giá sale / badge */
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Heading trong bài viết: chừa chỗ cho header sticky khi nhảy mục lục */
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 130px;
+}
+
+/* Ngăn ngừa tự động zoom trên thiết bị di động (auto-zoom on focus) */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
