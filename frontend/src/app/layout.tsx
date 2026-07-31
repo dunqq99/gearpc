@@ -1,54 +1,37 @@
-import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro } from "next/font/google";
-import "./globals.css";
-import { CartProvider } from "@/components/CartProvider";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { AuthProvider } from "@/lib/auth-context";
-import UrlCleaner from "@/components/UrlCleaner";
+import type { Metadata, Viewport } from 'next';
+import { Be_Vietnam_Pro } from 'next/font/google';
+import './globals.css';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
-const beVietnam = Be_Vietnam_Pro({
-  variable: "--font-be-vietnam",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
+const font = Be_Vietnam_Pro({
+  variable: '--font-main',
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dellstorevn.vn"),
+  metadataBase: new URL('https://dellstorevn.vn'),
   title: {
-    default: "DÉLLSTORE — Laptop, PC, Màn hình chính hãng",
-    template: "%s | DÉLLSTORE",
+    default: 'TechNews VN — Tin tức công nghệ',
+    template: '%s | TechNews VN',
   },
-  description:
-    "Chuyên laptop DÉLLSTORE, PC, màn hình DÉLLSTORE UltraSharp chính hãng. Giá tốt, bảo hành uy tín, giao hàng toàn quốc.",
-  alternates: {
-    canonical: "/",
-  },
+  description: 'Tin tức công nghệ, đánh giá sản phẩm, thủ thuật và hướng dẫn. Trang tin tức độc lập.',
+  alternates: { canonical: '/' },
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
+  width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-gray-100 font-sans">
-        <AuthProvider>
-          <CartProvider>
-            <UrlCleaner />
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </CartProvider>
-        </AuthProvider>
+    <html lang="vi" className={`${font.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-gray-50 font-sans">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

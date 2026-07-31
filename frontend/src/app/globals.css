@@ -6,13 +6,9 @@
 }
 
 @theme {
-  /* Dell brand palette */
-  --color-dell: #0076ce;        /* Dell Blue chính */
-  --color-dell-dark: #005a9e;   /* hover / nhấn */
-  --color-dell-deep: #00447c;   /* top bar / footer đậm */
-  --color-dell-light: #e8f4fd;  /* nền nhạt, hover item */
-  --color-accent: #ffc843;      /* vàng CTA nổi trên nền xanh */
-  --color-sale: #e4002b;        /* đỏ giá sale / badge */
+  --color-primary: #1e40af;
+  --color-primary-light: #dbeafe;
+  --color-primary-dark: #1e3a5f;
 }
 
 body {

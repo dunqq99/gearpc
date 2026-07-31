@@ -21,14 +21,14 @@ export default function PostCard({ post, large = false }: { post: WPPost; large?
           <div className="flex h-full items-center justify-center text-3xl text-gray-300">📰</div>
         )}
         {post.categories[0] && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-dell px-2.5 py-0.5 text-[11px] font-bold text-white">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-blue-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
             {post.categories[0].name}
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-3.5">
         <h3
-          className={`line-clamp-2 font-bold leading-snug text-gray-900 group-hover:text-dell ${
+          className={`line-clamp-2 font-bold leading-snug text-gray-900 group-hover:text-blue-700 ${
             large ? "text-lg sm:text-xl" : "text-[15px]"
           }`}
         >

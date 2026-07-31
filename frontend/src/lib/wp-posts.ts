@@ -1,8 +1,16 @@
 // Fetch bài viết từ WordPress REST API (/wp/v2)
-import { decodeEntities } from "./wc";
 
-const WP_URL = process.env.NEXT_PUBLIC_WP_URL ?? "http://localhost/DÉLLSTORE";
+const WP_URL = process.env.NEXT_PUBLIC_WP_URL ?? "http://localhost/TechNews VN";
 const WP_API = `${WP_URL}/wp-json/wp/v2`;
+
+function decodeEntities(html: string): string {
+  const map: Record<string, string> = {
+    '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
+    '&#039;': "'", '&#8211;': '\u2013', '&#8212;': '\u2014', '&#8216;': '\u2018',
+    '&#8217;': '\u2019', '&#8220;': '\u201c', '&#8221;': '\u201d', '&#8230;': '\u2026',
+  };
+  return html.replace(/&[^;]+;/g, (m) => map[m] ?? m);
+}
 
 export interface WPPost {
   id: number;

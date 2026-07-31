@@ -60,11 +60,11 @@ export default function ArticleTOC({ items }: { items: TocItem[] }) {
             onClick={() => jump(item.id)}
             className={`flex w-full gap-2 rounded px-2 py-1 text-left text-[13.5px] leading-snug transition ${
               activeId === item.id
-                ? "bg-dell-light font-semibold text-dell"
-                : "text-gray-600 hover:text-dell"
+                ? "bg-blue-50 font-semibold text-blue-700"
+                : "text-gray-600 hover:text-blue-700"
             }`}
           >
-            <span className="shrink-0 font-semibold text-dell/60">{i + 1}.</span>
+            <span className="shrink-0 font-semibold text-blue-700/60">{i + 1}.</span>
             <span>{item.text}</span>
           </button>
         </li>
@@ -77,7 +77,7 @@ export default function ArticleTOC({ items }: { items: TocItem[] }) {
       {/* ══ Hộp mục lục inline ══ */}
       <section
         ref={boxRef}
-        className="mt-5 rounded-xl border border-dell/15 bg-dell-light/50 p-4"
+        className="mt-5 rounded-xl border border-blue-700/15 bg-blue-50/50 p-4"
       >
         <button
           onClick={() => setCollapsed(!collapsed)}
@@ -119,7 +119,7 @@ export default function ArticleTOC({ items }: { items: TocItem[] }) {
         <button
           onClick={() => setFixedOpen(!fixedOpen)}
           aria-label="Mở mục lục"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-dell text-xl text-white shadow-lg transition hover:bg-dell-dark"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-xl text-white shadow-lg transition hover:bg-blue-800"
         >
           {fixedOpen ? "✕" : "☰"}
         </button>
